@@ -6,7 +6,12 @@ struct FavoritesView: View {
     @State private var viewModel: FavoritesViewModel
 
     @MainActor
-    init(viewModel: FavoritesViewModel = FavoritesViewModel()) {
+    init() {
+        _viewModel = State(initialValue: FavoritesViewModel())
+    }
+
+    @MainActor
+    init(viewModel: FavoritesViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
 

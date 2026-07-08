@@ -9,7 +9,12 @@ struct ArchiveView: View {
     ]
 
     @MainActor
-    init(viewModel: ArchiveViewModel = ArchiveViewModel()) {
+    init() {
+        _viewModel = State(initialValue: ArchiveViewModel())
+    }
+
+    @MainActor
+    init(viewModel: ArchiveViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
 

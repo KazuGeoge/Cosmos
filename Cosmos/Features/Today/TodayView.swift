@@ -5,7 +5,12 @@ struct TodayView: View {
     @Namespace private var heroNamespace
 
     @MainActor
-    init(viewModel: TodayViewModel = TodayViewModel()) {
+    init() {
+        _viewModel = State(initialValue: TodayViewModel())
+    }
+
+    @MainActor
+    init(viewModel: TodayViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
 
