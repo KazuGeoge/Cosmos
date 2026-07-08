@@ -43,6 +43,7 @@ struct TodayView: View {
 private struct TodayContentView: View {
     let apod: APOD
     let heroNamespace: Namespace.ID
+    @State private var extractedColor = CosmosColor.background
 
     var body: some View {
         GeometryReader { proxy in
@@ -53,6 +54,8 @@ private struct TodayContentView: View {
             )
 
             ZStack(alignment: .bottom) {
+                TodayBackgroundGradient(accentColor: extractedColor)
+
                 TodayMediaView(
                     apod: apod,
                     heroNamespace: heroNamespace,
@@ -81,7 +84,11 @@ private struct TodayContentView: View {
                     .padding(.top, CosmosLayout.todayContentTopPadding)
                     .background(
                         LinearGradient(
-                            colors: [.clear, CosmosColor.overlay, CosmosColor.background],
+                            colors: [
+                                .clear,
+                                extractedColor.opacity(TodayLayout.extractedColorOverlayOpacity),
+                                CosmosColor.background,
+                            ],
                             startPoint: .top,
                             endPoint: .bottom
                         )
@@ -93,6 +100,35 @@ private struct TodayContentView: View {
             .frame(width: proxy.size.width, height: proxy.size.height)
             .ignoresSafeArea()
         }
+        .task(id: apod.date) {
+            await updateExtractedColor()
+        }
+    }
+
+    private func updateExtractedColor() async {
+        guard apod.isImage else {
+            extractedColor = CosmosColor.videoAccent
+            return
+        }
+
+        extractedColor = await ImageColorExtractor.dominantColor(from: apod.displayURL)
+            ?? CosmosColor.background
+    }
+}
+
+private struct TodayBackgroundGradient: View {
+    let accentColor: Color
+
+    var body: some View {
+        LinearGradient(
+            colors: [
+                accentColor.opacity(TodayLayout.backgroundAccentOpacity),
+                CosmosColor.background,
+                CosmosColor.background,
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
     }
 }
 
@@ -225,6 +261,8 @@ private enum TodayLayout {
     static let parallaxMultiplier: CGFloat = 0.28
     static let videoAccentOpacity: CGFloat = 0.8
     static let loadingAccentOpacity: CGFloat = 0.45
+    static let extractedColorOverlayOpacity: CGFloat = 0.42
+    static let backgroundAccentOpacity: CGFloat = 0.36
 }
 
 #Preview("Image") {
