@@ -82,7 +82,7 @@ Cosmos/
 - 1ファイル300行超で分割検討。Viewの`body`は50行以内
 - エラーは握りつぶさない
 
-## ビルドコマンド
+## ビルドコマンド（一輝がXcodeで動作確認する際に使用。Codexは実行不要）
 
 ```bash
 xcodebuild -project Cosmos.xcodeproj -scheme Cosmos \
