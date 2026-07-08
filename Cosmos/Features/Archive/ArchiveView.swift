@@ -29,6 +29,8 @@ struct ArchiveView: View {
             }
             .navigationTitle("archive.title")
             .toolbarTitleDisplayMode(.inline)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarBackground(CosmosColor.background, for: .navigationBar)
             .background(CosmosColor.background)
         }
     }
@@ -76,28 +78,31 @@ private struct ArchiveGridItemView: View {
     let apod: APOD
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            ArchiveThumbnailView(apod: apod)
+        Color.clear
+            .aspectRatio(ArchiveLayout.thumbnailAspectRatio, contentMode: .fit)
+            .overlay {
+                ZStack(alignment: .bottomLeading) {
+                    ArchiveThumbnailView(apod: apod)
 
-            LinearGradient(
-                colors: [.clear, .black.opacity(0.8)],
-                startPoint: .center,
-                endPoint: .bottom
-            )
+                    LinearGradient(
+                        colors: [.clear, CosmosColor.strongOverlay],
+                        startPoint: .center,
+                        endPoint: .bottom
+                    )
 
-            VStack(alignment: .leading, spacing: ArchiveLayout.captionSpacing) {
-                Text(apod.title)
-                    .font(.caption.bold())
-                    .lineLimit(2)
-                Text(apod.date)
-                    .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.75))
+                    VStack(alignment: .leading, spacing: ArchiveLayout.captionSpacing) {
+                        Text(apod.title)
+                            .font(.caption.bold())
+                            .lineLimit(2)
+                        Text(apod.date)
+                            .font(.caption2)
+                            .foregroundStyle(CosmosColor.secondaryText)
+                    }
+                    .foregroundStyle(CosmosColor.primaryText)
+                    .padding(ArchiveLayout.captionPadding)
+                }
             }
-            .foregroundStyle(.white)
-            .padding(ArchiveLayout.captionPadding)
-        }
-        .aspectRatio(ArchiveLayout.thumbnailAspectRatio, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: ArchiveLayout.cornerRadius))
+            .clipShape(RoundedRectangle(cornerRadius: ArchiveLayout.cornerRadius))
     }
 }
 
@@ -116,6 +121,7 @@ private struct ArchiveThumbnailView: View {
                     .font(.system(size: ArchiveLayout.videoIconSize))
                     .foregroundStyle(.white)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             AsyncImage(url: apod.displayURL) { phase in
                 switch phase {
@@ -130,6 +136,8 @@ private struct ArchiveThumbnailView: View {
                     image
                         .resizable()
                         .scaledToFill()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .clipped()
                 case .failure:
                     Rectangle()
                         .fill(CosmosColor.placeholder)
@@ -143,6 +151,8 @@ private struct ArchiveThumbnailView: View {
                         .fill(CosmosColor.placeholder)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
         }
     }
 }
