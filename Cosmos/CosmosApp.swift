@@ -12,7 +12,7 @@ import SwiftData
 struct CosmosApp: App {
     var body: some Scene {
         WindowGroup {
-            TodayView()
+            RootTabView()
         }
         .modelContainer(for: FavoriteItem.self)
     }
