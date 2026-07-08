@@ -58,12 +58,12 @@ struct DetailView: View {
                 } label: {
                     Image(systemName: viewModel.isFavorited ? "star.fill" : "star")
                 }
-                .accessibilityLabel(viewModel.isFavorited ? "Remove Favorite" : "Add Favorite")
+                .accessibilityLabel(favoriteAccessibilityLabel)
 
                 ShareLink(item: viewModel.shareText) {
                     Image(systemName: "square.and.arrow.up")
                 }
-                .accessibilityLabel("Share")
+                .accessibilityLabel("action.share")
             }
         }
         .task {
@@ -71,6 +71,10 @@ struct DetailView: View {
                 favoritesRepository: SwiftDataFavoritesRepository(modelContext: modelContext)
             )
         }
+    }
+
+    private var favoriteAccessibilityLabel: LocalizedStringKey {
+        viewModel.isFavorited ? "favorite.remove" : "favorite.add"
     }
 }
 
@@ -84,11 +88,11 @@ private struct DetailMediaView: View {
             VStack(spacing: DetailLayout.videoSpacing) {
                 Image(systemName: "play.rectangle.fill")
                     .font(.system(size: DetailLayout.videoIconSize))
-                Text("Video")
+                Text("media.video")
                     .font(.title2.bold())
                 if let url = apod.standardURL {
                     Link(destination: url) {
-                        Label("Open Video", systemImage: "arrow.up.right.square")
+                        Label("media.openVideo", systemImage: "arrow.up.right.square")
                     }
                     .buttonStyle(.borderedProminent)
                 }

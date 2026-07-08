@@ -27,7 +27,7 @@ struct ArchiveView: View {
                     archiveGrid
                 }
             }
-            .navigationTitle("Archive")
+            .navigationTitle("archive.title")
             .toolbarTitleDisplayMode(.inline)
             .background(CosmosColor.background)
         }
@@ -152,7 +152,7 @@ private struct ArchiveLoadingView: View {
         VStack(spacing: ArchiveLayout.loadingSpacing) {
             ProgressView()
                 .tint(.white)
-            Text("Loading Archive")
+            Text("archive.loading")
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.8))
         }
@@ -171,7 +171,7 @@ private struct ArchiveErrorView: View {
                 .font(.footnote)
                 .multilineTextAlignment(.center)
             Button(action: retryAction) {
-                Label("Retry", systemImage: "arrow.clockwise")
+                Label("action.retry", systemImage: "arrow.clockwise")
             }
             .buttonStyle(.borderedProminent)
         }

@@ -190,13 +190,13 @@ private struct TodayVideoView: View {
                 .font(.system(size: CosmosLayout.heroIconSize))
                 .foregroundStyle(CosmosColor.primaryText)
 
-            Text("Video")
+            Text("media.video")
                 .font(.title.bold())
                 .foregroundStyle(CosmosColor.primaryText)
 
             if let url = apod.standardURL {
                 Link(destination: url) {
-                    Label("Open Video", systemImage: "arrow.up.right.square")
+                    Label("media.openVideo", systemImage: "arrow.up.right.square")
                         .font(.headline)
                 }
                 .buttonStyle(.borderedProminent)
@@ -250,7 +250,7 @@ private struct TodayErrorView: View {
                 .font(.body)
                 .multilineTextAlignment(.center)
             Button(action: retryAction) {
-                Label("Retry", systemImage: "arrow.clockwise")
+                Label("action.retry", systemImage: "arrow.clockwise")
             }
             .buttonStyle(.borderedProminent)
         }

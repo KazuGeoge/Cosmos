@@ -24,7 +24,7 @@ struct FavoritesView: View {
                     favoritesList
                 }
             }
-            .navigationTitle("Favorites")
+            .navigationTitle("favorites.title")
             .toolbarTitleDisplayMode(.inline)
             .task {
                 viewModel.configure(
@@ -46,7 +46,7 @@ struct FavoritesView: View {
                         Button(role: .destructive) {
                             viewModel.remove(date: item.date)
                         } label: {
-                            Label("Remove", systemImage: "trash")
+                            Label("action.remove", systemImage: "trash")
                         }
                     }
             }
@@ -111,9 +111,9 @@ private struct FavoritesEmptyView: View {
             Image(systemName: "star")
                 .font(.system(size: FavoritesLayout.emptyIconSize))
                 .foregroundStyle(.secondary)
-            Text("No Favorites Yet")
+            Text("favorites.empty.title")
                 .font(.title3.bold())
-            Text("Save APODs you love and they will appear here.")
+            Text("favorites.empty.message")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
