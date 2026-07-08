@@ -27,7 +27,6 @@ final class TodayViewModel {
         state = .loading
 
         do {
-            // TODO: Phase 2でオフラインキャッシュを参照する。
             let apod = try await repository.fetchToday()
             state = .success(apod)
         } catch {
