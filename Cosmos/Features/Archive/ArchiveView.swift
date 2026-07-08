@@ -33,7 +33,7 @@ struct ArchiveView: View {
             LazyVGrid(columns: columns, spacing: ArchiveLayout.gridSpacing) {
                 ForEach(viewModel.apods, id: \.date) { apod in
                     NavigationLink {
-                        ArchiveDetailPreviewView(apod: apod)
+                        DetailView(apod: apod)
                     } label: {
                         ArchiveGridItemView(apod: apod)
                     }
@@ -142,32 +142,6 @@ private struct ArchiveThumbnailView: View {
     }
 }
 
-private struct ArchiveDetailPreviewView: View {
-    let apod: APOD
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: ArchiveLayout.detailSpacing) {
-                ArchiveThumbnailView(apod: apod)
-                    .aspectRatio(ArchiveLayout.detailAspectRatio, contentMode: .fit)
-                    .clipShape(RoundedRectangle(cornerRadius: ArchiveLayout.cornerRadius))
-
-                Text(apod.title)
-                    .font(.title.bold())
-                Text(apod.date)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Text(apod.explanation)
-                    .font(.body)
-                    .lineSpacing(ArchiveLayout.explanationLineSpacing)
-            }
-            .padding(ArchiveLayout.contentPadding)
-        }
-        .navigationTitle(apod.title)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 private struct ArchiveLoadingView: View {
     var body: some View {
         VStack(spacing: ArchiveLayout.loadingSpacing) {
@@ -209,10 +183,7 @@ private enum ArchiveLayout {
     static let captionSpacing: CGFloat = 4
     static let cornerRadius: CGFloat = 8
     static let thumbnailAspectRatio: CGFloat = 0.78
-    static let detailAspectRatio: CGFloat = 1.33
     static let videoIconSize: CGFloat = 42
-    static let detailSpacing: CGFloat = 14
-    static let explanationLineSpacing: CGFloat = 4
     static let loadingSpacing: CGFloat = 12
     static let errorSpacing: CGFloat = 12
 }
