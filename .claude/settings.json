@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write(Cosmos/**)",
+      "Write(CosmosWidget/**)",
+      "Write(CosmosTests/**)",
+      "Edit(Cosmos/**)",
+      "Edit(CosmosWidget/**)",
+      "Edit(CosmosTests/**)",
+      "Bash(xcodebuild:*)",
+      "Bash(swift:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(git checkout:*)",
+      "Bash(git push origin:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Bash(mkdir:*)",
+      "Bash(mv:*)"
+    ],
+    "deny": [
+      "Read(./Config/Config.xcconfig)",
+      "Read(./Config/GoogleService-Info.plist)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./Config/Config.xcconfig)",
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push:* --force*)",
+      "Bash(git reset --hard:*)",
+      "Bash(curl:*)",
+      "Bash(defaults write:*)"
+    ]
+  }
+}
