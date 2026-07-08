@@ -37,7 +37,11 @@ struct FavoritesView: View {
     private var favoritesList: some View {
         List {
             ForEach(viewModel.favorites, id: \.date) { item in
-                FavoritesRowView(item: item)
+                NavigationLink {
+                    DetailView(apod: item.apod)
+                } label: {
+                    FavoritesRowView(item: item)
+                }
                     .swipeActions(edge: .trailing) {
                         Button(role: .destructive) {
                             viewModel.remove(date: item.date)

@@ -30,7 +30,9 @@ final class DetailViewModel {
             let item = FavoriteItem(
                 date: apod.date,
                 title: apod.title,
-                imageURL: apod.highResolutionURL
+                imageURL: apod.highResolutionURL,
+                explanation: apod.explanation,
+                mediaType: apod.mediaType
             )
             favoritesRepository.add(item)
         }
