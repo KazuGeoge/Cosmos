@@ -1,0 +1,134 @@
+import SwiftData
+import SwiftUI
+
+struct FavoritesView: View {
+    @Environment(\.modelContext) private var modelContext
+    @State private var viewModel: FavoritesViewModel
+
+    @MainActor
+    init(viewModel: FavoritesViewModel = FavoritesViewModel()) {
+        _viewModel = State(initialValue: viewModel)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if viewModel.favorites.isEmpty {
+                    FavoritesEmptyView()
+                } else {
+                    favoritesList
+                }
+            }
+            .navigationTitle("Favorites")
+            .toolbarTitleDisplayMode(.inline)
+            .task {
+                viewModel.configure(
+                    repository: SwiftDataFavoritesRepository(modelContext: modelContext)
+                )
+            }
+        }
+    }
+
+    private var favoritesList: some View {
+        List {
+            ForEach(viewModel.favorites, id: \.date) { item in
+                FavoritesRowView(item: item)
+                    .swipeActions(edge: .trailing) {
+                        Button(role: .destructive) {
+                            viewModel.remove(date: item.date)
+                        } label: {
+                            Label("Remove", systemImage: "trash")
+                        }
+                    }
+            }
+        }
+        .listStyle(.plain)
+        .refreshable {
+            viewModel.refresh()
+        }
+    }
+}
+
+private struct FavoritesRowView: View {
+    let item: FavoriteItem
+
+    var body: some View {
+        HStack(spacing: FavoritesLayout.rowSpacing) {
+            AsyncImage(url: URL(string: item.imageURL)) { phase in
+                switch phase {
+                case .empty:
+                    RoundedRectangle(cornerRadius: FavoritesLayout.thumbnailCornerRadius)
+                        .fill(.gray.opacity(0.25))
+                        .overlay {
+                            ProgressView()
+                        }
+                case .success(let image):
+                    image
+                        .resizable()
+                        .scaledToFill()
+                case .failure:
+                    RoundedRectangle(cornerRadius: FavoritesLayout.thumbnailCornerRadius)
+                        .fill(.gray.opacity(0.25))
+                        .overlay {
+                            Image(systemName: "photo")
+                                .foregroundStyle(.secondary)
+                        }
+                @unknown default:
+                    RoundedRectangle(cornerRadius: FavoritesLayout.thumbnailCornerRadius)
+                        .fill(.gray.opacity(0.25))
+                }
+            }
+            .frame(width: FavoritesLayout.thumbnailSize, height: FavoritesLayout.thumbnailSize)
+            .clipShape(RoundedRectangle(cornerRadius: FavoritesLayout.thumbnailCornerRadius))
+
+            VStack(alignment: .leading, spacing: FavoritesLayout.textSpacing) {
+                Text(item.title)
+                    .font(.headline)
+                    .lineLimit(2)
+                Text(item.date)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+        }
+        .padding(.vertical, FavoritesLayout.rowVerticalPadding)
+    }
+}
+
+private struct FavoritesEmptyView: View {
+    var body: some View {
+        VStack(spacing: FavoritesLayout.emptySpacing) {
+            Image(systemName: "star")
+                .font(.system(size: FavoritesLayout.emptyIconSize))
+                .foregroundStyle(.secondary)
+            Text("No Favorites Yet")
+                .font(.title3.bold())
+            Text("Save APODs you love and they will appear here.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .padding(FavoritesLayout.emptyPadding)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+private enum FavoritesLayout {
+    static let rowSpacing: CGFloat = 12
+    static let textSpacing: CGFloat = 4
+    static let rowVerticalPadding: CGFloat = 6
+    static let thumbnailSize: CGFloat = 64
+    static let thumbnailCornerRadius: CGFloat = 8
+    static let emptySpacing: CGFloat = 12
+    static let emptyPadding: CGFloat = 24
+    static let emptyIconSize: CGFloat = 48
+}
+
+#Preview {
+    FavoritesView(
+        viewModel: FavoritesViewModel(
+            repository: PreviewFavoritesRepository()
+        )
+    )
+}

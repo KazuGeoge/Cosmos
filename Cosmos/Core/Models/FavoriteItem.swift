@@ -15,3 +15,13 @@ final class FavoriteItem {
         self.addedAt = .now
     }
 }
+
+extension FavoriteItem {
+    static var preview: FavoriteItem {
+        FavoriteItem(
+            date: "2026-07-08",
+            title: "Cosmic Cliffs",
+            imageURL: "https://apod.nasa.gov/apod/image/xxxx.jpg"
+        )
+    }
+}

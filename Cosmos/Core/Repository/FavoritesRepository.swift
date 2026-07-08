@@ -88,3 +88,38 @@ private enum FetchLimit {
     static let singleItem = 1
     static let defaultLimit = 1000
 }
+
+@MainActor
+final class PreviewFavoritesRepository: FavoritesRepository {
+    private var items: [FavoriteItem]
+
+    init(items: [FavoriteItem] = [.preview]) {
+        self.items = items
+    }
+
+    func add(_ item: FavoriteItem) {
+        guard !isFavorited(date: item.date) else {
+            return
+        }
+
+        items.append(item)
+    }
+
+    func remove(date: String) {
+        items.removeAll { item in
+            item.date == date
+        }
+    }
+
+    func fetchAll() -> [FavoriteItem] {
+        items.sorted { lhs, rhs in
+            lhs.addedAt > rhs.addedAt
+        }
+    }
+
+    func isFavorited(date: String) -> Bool {
+        items.contains { item in
+            item.date == date
+        }
+    }
+}
