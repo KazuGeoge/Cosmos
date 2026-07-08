@@ -25,6 +25,14 @@ struct APOD: Codable, Equatable {
         hdurl ?? url
     }
 
+    var displayURL: URL? {
+        URL(string: highResolutionURL)
+    }
+
+    var standardURL: URL? {
+        URL(string: url)
+    }
+
     enum ContentType: String {
         case image
         case video
