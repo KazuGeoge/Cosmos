@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct CosmosApp: App {
@@ -13,5 +14,6 @@ struct CosmosApp: App {
         WindowGroup {
             TodayView()
         }
+        .modelContainer(for: FavoriteItem.self)
     }
 }
