@@ -6,6 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C0D4A0010000000000000001 /* CosmosWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D4A1010000000000000001 /* CosmosWidget.swift */; };
+		C0D4A0020000000000000001 /* APOD.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D4A1030000000000000001 /* APOD.swift */; };
+		C0D4A0030000000000000001 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D4A1040000000000000001 /* APIClient.swift */; };
+		C0D4A0040000000000000001 /* APODRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D4A1050000000000000001 /* APODRepository.swift */; };
+		C0D4A0050000000000000001 /* CosmosDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D4A1060000000000000001 /* CosmosDesign.swift */; };
+		C0D4A0060000000000000001 /* CosmosWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C0D4A2010000000000000001 /* CosmosWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		C0D3A0110000000000000001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -14,11 +23,39 @@
 			remoteGlobalIDString = AF69A7532FFE102A005C449F;
 			remoteInfo = Cosmos;
 		};
+		C0D4A3010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF69A74C2FFE102A005C449F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0D4A4010000000000000001;
+			remoteInfo = CosmosWidget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C0D4A5010000000000000001 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C0D4A0060000000000000001 /* CosmosWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		AF69A7542FFE102A005C449F /* Cosmos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cosmos.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0D3A0020000000000000001 /* CosmosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CosmosTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0D4A1010000000000000001 /* CosmosWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CosmosWidget.swift; sourceTree = "<group>"; };
+		C0D4A1020000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C0D4A1030000000000000001 /* APOD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cosmos/Core/Models/APOD.swift; sourceTree = "<group>"; };
+		C0D4A1040000000000000001 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cosmos/Core/Network/APIClient.swift; sourceTree = "<group>"; };
+		C0D4A1050000000000000001 /* APODRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cosmos/Core/Repository/APODRepository.swift; sourceTree = "<group>"; };
+		C0D4A1060000000000000001 /* CosmosDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cosmos/DesignSystem/CosmosDesign.swift; sourceTree = "<group>"; };
+		C0D4A2010000000000000001 /* CosmosWidget.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = CosmosWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -49,6 +86,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C0D4A6010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -56,6 +100,8 @@
 			isa = PBXGroup;
 			children = (
 				AF69A7562FFE102A005C449F /* Cosmos */,
+				C0D4A7010000000000000001 /* CosmosWidget */,
+				C0D4A7020000000000000001 /* Shared Widget Sources */,
 				C0D3A0030000000000000001 /* CosmosTests */,
 				AF69A7552FFE102A005C449F /* Products */,
 			);
@@ -65,9 +111,30 @@
 			isa = PBXGroup;
 			children = (
 				AF69A7542FFE102A005C449F /* Cosmos.app */,
+				C0D4A2010000000000000001 /* CosmosWidget.appex */,
 				C0D3A0020000000000000001 /* CosmosTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C0D4A7010000000000000001 /* CosmosWidget */ = {
+			isa = PBXGroup;
+			children = (
+				C0D4A1010000000000000001 /* CosmosWidget.swift */,
+				C0D4A1020000000000000001 /* Info.plist */,
+			);
+			path = CosmosWidget;
+			sourceTree = "<group>";
+		};
+		C0D4A7020000000000000001 /* Shared Widget Sources */ = {
+			isa = PBXGroup;
+			children = (
+				C0D4A1030000000000000001 /* APOD.swift */,
+				C0D4A1040000000000000001 /* APIClient.swift */,
+				C0D4A1050000000000000001 /* APODRepository.swift */,
+				C0D4A1060000000000000001 /* CosmosDesign.swift */,
+			);
+			name = "Shared Widget Sources";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -80,10 +147,12 @@
 				AF69A7502FFE102A005C449F /* Sources */,
 				AF69A7512FFE102A005C449F /* Frameworks */,
 				AF69A7522FFE102A005C449F /* Resources */,
+				C0D4A5010000000000000001 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C0D4A3020000000000000001 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				AF69A7562FFE102A005C449F /* Cosmos */,
@@ -118,6 +187,25 @@
 			productReference = C0D3A0020000000000000001 /* CosmosTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		C0D4A4010000000000000001 /* CosmosWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0D4A8010000000000000001 /* Build configuration list for PBXNativeTarget "CosmosWidget" */;
+			buildPhases = (
+				C0D4A6020000000000000001 /* Sources */,
+				C0D4A6010000000000000001 /* Frameworks */,
+				C0D4A6030000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CosmosWidget;
+			packageProductDependencies = (
+			);
+			productName = CosmosWidget;
+			productReference = C0D4A2010000000000000001 /* CosmosWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -129,6 +217,9 @@
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					AF69A7532FFE102A005C449F = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					C0D4A4010000000000000001 = {
 						CreatedOnToolsVersion = 26.6;
 					};
 					C0D3A0040000000000000001 = {
@@ -152,6 +243,7 @@
 			projectRoot = "";
 			targets = (
 				AF69A7532FFE102A005C449F /* Cosmos */,
+				C0D4A4010000000000000001 /* CosmosWidget */,
 				C0D3A0040000000000000001 /* CosmosTests */,
 			);
 		};
@@ -166,6 +258,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		C0D3A0100000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0D4A6030000000000000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -189,6 +288,18 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C0D4A6020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0D4A0010000000000000001 /* CosmosWidget.swift in Sources */,
+				C0D4A0020000000000000001 /* APOD.swift in Sources */,
+				C0D4A0030000000000000001 /* APIClient.swift in Sources */,
+				C0D4A0040000000000000001 /* APODRepository.swift in Sources */,
+				C0D4A0050000000000000001 /* CosmosDesign.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -196,6 +307,11 @@
 			isa = PBXTargetDependency;
 			target = AF69A7532FFE102A005C449F /* Cosmos */;
 			targetProxy = C0D3A0110000000000000001 /* PBXContainerItemProxy */;
+		};
+		C0D4A3020000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0D4A4010000000000000001 /* CosmosWidget */;
+			targetProxy = C0D4A3010000000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -381,6 +497,60 @@
 			};
 			name = Release;
 		};
+		C0D4A8110000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CosmosWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = joji.Cosmos.CosmosWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C0D4A8120000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CosmosWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = joji.Cosmos.CosmosWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		C0D3A0140000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -449,6 +619,15 @@
 			buildConfigurations = (
 				C0D3A0140000000000000001 /* Debug */,
 				C0D3A0150000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0D4A8010000000000000001 /* Build configuration list for PBXNativeTarget "CosmosWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0D4A8110000000000000001 /* Debug */,
+				C0D4A8120000000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
