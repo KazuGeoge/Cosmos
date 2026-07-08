@@ -9,7 +9,8 @@ struct APIClient {
         session: URLSession = .shared,
         baseURL: URL = APIClient.defaultBaseURL,
         apiKeyProvider: @escaping () -> String? = {
-            Bundle.main.object(forInfoDictionaryKey: "NASA_API_KEY") as? String
+            Bundle.main.object(forInfoDictionaryKey: APIClient.infoPlistAPIKeyName) as? String
+                ?? Bundle.main.object(forInfoDictionaryKey: APIClient.legacyInfoPlistAPIKeyName) as? String
         }
     ) {
         self.session = session
@@ -25,6 +26,9 @@ struct APIClient {
 
         return components.url ?? URL(fileURLWithPath: "/")
     }
+
+    private static let infoPlistAPIKeyName = "NASAAPIKey"
+    private static let legacyInfoPlistAPIKeyName = "NASA_API_KEY"
 
     func fetchToday() async throws -> APOD {
         try await fetchAPOD(date: nil)
@@ -141,5 +145,5 @@ enum APIClientError: LocalizedError, Equatable {
  Info.plist設定手順:
  1. Config/Config.xcconfig に NASA_API_KEY = your_api_key を定義する。
  2. XcodeのBuild Settingsで各Configurationに Config.xcconfig を紐づける。
- 3. TargetのInfoに NASA_API_KEY = $(NASA_API_KEY) を追加する。
+ 3. TargetのInfoに NASAAPIKey = $(NASA_API_KEY) を追加する。
  */
