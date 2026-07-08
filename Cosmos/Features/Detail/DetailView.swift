@@ -4,21 +4,31 @@ import SwiftUI
 struct DetailView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var viewModel: DetailViewModel
+    private let heroNamespace: Namespace.ID?
+    private let heroID: String?
 
     @MainActor
-    init(apod: APOD) {
+    init(apod: APOD, heroNamespace: Namespace.ID? = nil, heroID: String? = nil) {
         _viewModel = State(initialValue: DetailViewModel(apod: apod))
+        self.heroNamespace = heroNamespace
+        self.heroID = heroID
     }
 
     @MainActor
     init(viewModel: DetailViewModel) {
         _viewModel = State(initialValue: viewModel)
+        heroNamespace = nil
+        heroID = nil
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DetailLayout.sectionSpacing) {
-                DetailMediaView(apod: viewModel.apod)
+                DetailMediaView(
+                    apod: viewModel.apod,
+                    heroNamespace: heroNamespace,
+                    heroID: heroID
+                )
 
                 VStack(alignment: .leading, spacing: DetailLayout.textSpacing) {
                     Text(viewModel.apod.title)
@@ -66,6 +76,8 @@ struct DetailView: View {
 
 private struct DetailMediaView: View {
     let apod: APOD
+    let heroNamespace: Namespace.ID?
+    let heroID: String?
 
     var body: some View {
         if apod.isVideo {
@@ -86,7 +98,7 @@ private struct DetailMediaView: View {
             .frame(height: DetailLayout.mediaHeight)
             .background(
                 LinearGradient(
-                    colors: [.black, .indigo.opacity(0.85)],
+                    colors: [CosmosColor.background, CosmosColor.videoAccent],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
@@ -96,17 +108,15 @@ private struct DetailMediaView: View {
                 switch phase {
                 case .empty:
                     Rectangle()
-                        .fill(.gray.opacity(0.2))
+                        .fill(CosmosColor.placeholder)
                         .overlay {
                             ProgressView()
                         }
                 case .success(let image):
-                    image
-                        .resizable()
-                        .scaledToFill()
+                    detailImage(image)
                 case .failure:
                     Rectangle()
-                        .fill(.gray.opacity(0.2))
+                        .fill(CosmosColor.placeholder)
                         .overlay {
                             Image(systemName: "photo")
                                 .font(.largeTitle)
@@ -114,23 +124,36 @@ private struct DetailMediaView: View {
                         }
                 @unknown default:
                     Rectangle()
-                        .fill(.gray.opacity(0.2))
+                        .fill(CosmosColor.placeholder)
                 }
             }
             .frame(height: DetailLayout.mediaHeight)
             .clipped()
         }
     }
+
+    @ViewBuilder
+    private func detailImage(_ image: Image) -> some View {
+        let imageView = image
+            .resizable()
+            .scaledToFill()
+
+        if let heroNamespace, let heroID {
+            imageView.matchedGeometryEffect(id: heroID, in: heroNamespace)
+        } else {
+            imageView
+        }
+    }
 }
 
 private enum DetailLayout {
-    static let contentPadding: CGFloat = 20
-    static let sectionSpacing: CGFloat = 20
-    static let textSpacing: CGFloat = 12
-    static let explanationLineSpacing: CGFloat = 4
-    static let mediaHeight: CGFloat = 360
-    static let videoSpacing: CGFloat = 16
-    static let videoIconSize: CGFloat = 64
+    static let contentPadding = CosmosSpacing.xLarge
+    static let sectionSpacing = CosmosSpacing.xLarge
+    static let textSpacing = CosmosSpacing.medium
+    static let explanationLineSpacing = CosmosLayout.explanationLineSpacing
+    static let mediaHeight = CosmosLayout.detailMediaHeight
+    static let videoSpacing = CosmosSpacing.large
+    static let videoIconSize = CosmosLayout.largeIconSize
 }
 
 #Preview {

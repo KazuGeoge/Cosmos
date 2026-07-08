@@ -58,7 +58,7 @@ private struct FavoritesRowView: View {
                 switch phase {
                 case .empty:
                     RoundedRectangle(cornerRadius: FavoritesLayout.thumbnailCornerRadius)
-                        .fill(.gray.opacity(0.25))
+                        .fill(CosmosColor.placeholder)
                         .overlay {
                             ProgressView()
                         }
@@ -68,14 +68,14 @@ private struct FavoritesRowView: View {
                         .scaledToFill()
                 case .failure:
                     RoundedRectangle(cornerRadius: FavoritesLayout.thumbnailCornerRadius)
-                        .fill(.gray.opacity(0.25))
+                        .fill(CosmosColor.placeholder)
                         .overlay {
                             Image(systemName: "photo")
                                 .foregroundStyle(.secondary)
                         }
                 @unknown default:
                     RoundedRectangle(cornerRadius: FavoritesLayout.thumbnailCornerRadius)
-                        .fill(.gray.opacity(0.25))
+                        .fill(CosmosColor.placeholder)
                 }
             }
             .frame(width: FavoritesLayout.thumbnailSize, height: FavoritesLayout.thumbnailSize)
@@ -115,14 +115,14 @@ private struct FavoritesEmptyView: View {
 }
 
 private enum FavoritesLayout {
-    static let rowSpacing: CGFloat = 12
-    static let textSpacing: CGFloat = 4
+    static let rowSpacing = CosmosSpacing.medium
+    static let textSpacing = CosmosSpacing.xSmall
     static let rowVerticalPadding: CGFloat = 6
     static let thumbnailSize: CGFloat = 64
-    static let thumbnailCornerRadius: CGFloat = 8
-    static let emptySpacing: CGFloat = 12
-    static let emptyPadding: CGFloat = 24
-    static let emptyIconSize: CGFloat = 48
+    static let thumbnailCornerRadius = CosmosRadius.small
+    static let emptySpacing = CosmosSpacing.medium
+    static let emptyPadding = CosmosSpacing.xxLarge
+    static let emptyIconSize = CosmosLayout.mediumIconSize
 }
 
 #Preview {

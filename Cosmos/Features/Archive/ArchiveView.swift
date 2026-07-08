@@ -24,7 +24,7 @@ struct ArchiveView: View {
             }
             .navigationTitle("Archive")
             .toolbarTitleDisplayMode(.inline)
-            .background(Color.black)
+            .background(CosmosColor.background)
         }
     }
 
@@ -63,7 +63,7 @@ struct ArchiveView: View {
                 .padding(.bottom, ArchiveLayout.contentPadding)
             }
         }
-        .background(Color.black)
+        .background(CosmosColor.background)
     }
 }
 
@@ -103,7 +103,7 @@ private struct ArchiveThumbnailView: View {
         if apod.isVideo {
             ZStack {
                 LinearGradient(
-                    colors: [.indigo.opacity(0.85), .black],
+                    colors: [CosmosColor.videoAccent, CosmosColor.background],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
@@ -116,7 +116,7 @@ private struct ArchiveThumbnailView: View {
                 switch phase {
                 case .empty:
                     Rectangle()
-                        .fill(.gray.opacity(0.28))
+                        .fill(CosmosColor.placeholder)
                         .overlay {
                             ProgressView()
                                 .tint(.white)
@@ -127,7 +127,7 @@ private struct ArchiveThumbnailView: View {
                         .scaledToFill()
                 case .failure:
                     Rectangle()
-                        .fill(.gray.opacity(0.28))
+                        .fill(CosmosColor.placeholder)
                         .overlay {
                             Image(systemName: "photo")
                                 .font(.title)
@@ -135,7 +135,7 @@ private struct ArchiveThumbnailView: View {
                         }
                 @unknown default:
                     Rectangle()
-                        .fill(.gray.opacity(0.28))
+                        .fill(CosmosColor.placeholder)
                 }
             }
         }
@@ -176,16 +176,16 @@ private struct ArchiveErrorView: View {
 }
 
 private enum ArchiveLayout {
-    static let gridSpacing: CGFloat = 12
-    static let contentPadding: CGFloat = 16
-    static let loadingPadding: CGFloat = 24
+    static let gridSpacing = CosmosSpacing.medium
+    static let contentPadding = CosmosSpacing.large
+    static let loadingPadding = CosmosSpacing.xxLarge
     static let captionPadding: CGFloat = 10
-    static let captionSpacing: CGFloat = 4
-    static let cornerRadius: CGFloat = 8
-    static let thumbnailAspectRatio: CGFloat = 0.78
-    static let videoIconSize: CGFloat = 42
-    static let loadingSpacing: CGFloat = 12
-    static let errorSpacing: CGFloat = 12
+    static let captionSpacing = CosmosSpacing.xSmall
+    static let cornerRadius = CosmosRadius.small
+    static let thumbnailAspectRatio = CosmosLayout.thumbnailAspectRatio
+    static let videoIconSize = CosmosLayout.compactIconSize
+    static let loadingSpacing = CosmosSpacing.medium
+    static let errorSpacing = CosmosSpacing.medium
 }
 
 #Preview {

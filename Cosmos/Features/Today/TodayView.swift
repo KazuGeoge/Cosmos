@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TodayView: View {
     @State private var viewModel: TodayViewModel
+    @Namespace private var heroNamespace
 
     @MainActor
     init(viewModel: TodayViewModel = TodayViewModel()) {
@@ -9,70 +10,110 @@ struct TodayView: View {
     }
 
     var body: some View {
-        ZStack {
-            switch viewModel.state {
-            case .loading:
-                TodayLoadingView()
-            case .success(let apod):
-                TodayContentView(apod: apod)
-            case .error(let message):
-                TodayErrorView(message: message) {
-                    Task {
-                        await viewModel.fetchToday()
+        NavigationStack {
+            ZStack {
+                switch viewModel.state {
+                case .loading:
+                    TodayLoadingView()
+                case .success(let apod):
+                    NavigationLink {
+                        DetailView(
+                            apod: apod,
+                            heroNamespace: heroNamespace,
+                            heroID: TodayHero.id(for: apod)
+                        )
+                    } label: {
+                        TodayContentView(apod: apod, heroNamespace: heroNamespace)
+                    }
+                    .buttonStyle(.plain)
+                case .error(let message):
+                    TodayErrorView(message: message) {
+                        Task {
+                            await viewModel.fetchToday()
+                        }
                     }
                 }
             }
+            .background(CosmosColor.background)
+            .toolbar(.hidden, for: .navigationBar)
         }
-        .background(Color.black)
     }
 }
 
 private struct TodayContentView: View {
     let apod: APOD
+    let heroNamespace: Namespace.ID
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            if apod.isVideo {
-                TodayVideoView(apod: apod)
-            } else {
-                TodayImageView(apod: apod)
-            }
+        GeometryReader { proxy in
+            let minY = proxy.frame(in: .global).minY
+            let parallaxOffset = min(
+                max(-minY, -CosmosLayout.todayParallaxRange),
+                CosmosLayout.todayParallaxRange
+            )
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(apod.title)
-                        .font(.largeTitle.bold())
-                    Text(apod.date)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text(apod.explanation)
-                        .font(.body)
-                        .lineSpacing(4)
-                    if let copyright = apod.copyright {
-                        Text(copyright)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(24)
-                .padding(.top, 120)
-                .background(
-                    LinearGradient(
-                        colors: [.clear, .black.opacity(0.72), .black],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
+            ZStack(alignment: .bottom) {
+                TodayMediaView(
+                    apod: apod,
+                    heroNamespace: heroNamespace,
+                    heroID: TodayHero.id(for: apod)
                 )
+                .offset(y: parallaxOffset * TodayLayout.parallaxMultiplier)
+
+                ScrollView {
+                    VStack(alignment: .leading, spacing: TodayLayout.textSpacing) {
+                        Text(apod.title)
+                            .font(.largeTitle.bold())
+                        Text(apod.date)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        Text(apod.explanation)
+                            .font(.body)
+                            .lineSpacing(CosmosLayout.explanationLineSpacing)
+                        if let copyright = apod.copyright {
+                            Text(copyright)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(CosmosSpacing.xxLarge)
+                    .padding(.top, CosmosLayout.todayContentTopPadding)
+                    .background(
+                        LinearGradient(
+                            colors: [.clear, CosmosColor.overlay, CosmosColor.background],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                    .contentShape(Rectangle())
+                }
+                .frame(maxHeight: CosmosLayout.todayContentHeight)
             }
-            .frame(maxHeight: 360)
+            .frame(width: proxy.size.width, height: proxy.size.height)
+            .ignoresSafeArea()
         }
-        .ignoresSafeArea()
+    }
+}
+
+private struct TodayMediaView: View {
+    let apod: APOD
+    let heroNamespace: Namespace.ID
+    let heroID: String
+
+    var body: some View {
+        if apod.isVideo {
+            TodayVideoView(apod: apod)
+        } else {
+            TodayImageView(apod: apod, heroNamespace: heroNamespace, heroID: heroID)
+        }
     }
 }
 
 private struct TodayImageView: View {
     let apod: APOD
+    let heroNamespace: Namespace.ID
+    let heroID: String
 
     var body: some View {
         AsyncImage(url: apod.displayURL) { phase in
@@ -85,14 +126,15 @@ private struct TodayImageView: View {
                     .scaledToFill()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .clipped()
+                    .matchedGeometryEffect(id: heroID, in: heroNamespace)
             case .failure:
-                Color.black.overlay {
+                CosmosColor.background.overlay {
                     Image(systemName: "photo")
-                        .font(.system(size: 48))
-                        .foregroundStyle(.white.opacity(0.7))
+                        .font(.system(size: CosmosLayout.mediumIconSize))
+                        .foregroundStyle(CosmosColor.secondaryText)
                 }
             @unknown default:
-                Color.black
+                CosmosColor.background
             }
         }
     }
@@ -102,14 +144,14 @@ private struct TodayVideoView: View {
     let apod: APOD
 
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: CosmosSpacing.xLarge) {
             Image(systemName: "play.rectangle.fill")
-                .font(.system(size: 72))
-                .foregroundStyle(.white)
+                .font(.system(size: CosmosLayout.heroIconSize))
+                .foregroundStyle(CosmosColor.primaryText)
 
             Text("Video")
                 .font(.title.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(CosmosColor.primaryText)
 
             if let url = apod.standardURL {
                 Link(destination: url) {
@@ -122,7 +164,11 @@ private struct TodayVideoView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
             LinearGradient(
-                colors: [.black, .indigo.opacity(0.8), .black],
+                colors: [
+                    CosmosColor.background,
+                    Color.indigo.opacity(TodayLayout.videoAccentOpacity),
+                    CosmosColor.background,
+                ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
@@ -134,14 +180,18 @@ private struct TodayLoadingView: View {
     var body: some View {
         ZStack {
             LinearGradient(
-                colors: [.black, .gray.opacity(0.45), .black],
+                colors: [
+                    CosmosColor.background,
+                    Color.gray.opacity(TodayLayout.loadingAccentOpacity),
+                    CosmosColor.background,
+                ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
 
             ProgressView()
-                .tint(.white)
-                .scaleEffect(1.4)
+                .tint(CosmosColor.primaryText)
+                .scaleEffect(CosmosLayout.loadingScale)
         }
         .ignoresSafeArea()
     }
@@ -152,9 +202,9 @@ private struct TodayErrorView: View {
     let retryAction: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: CosmosSpacing.large) {
             Image(systemName: "exclamationmark.triangle")
-                .font(.system(size: 42))
+                .font(.system(size: CosmosLayout.compactIconSize))
             Text(message)
                 .font(.body)
                 .multilineTextAlignment(.center)
@@ -163,11 +213,18 @@ private struct TodayErrorView: View {
             }
             .buttonStyle(.borderedProminent)
         }
-        .foregroundStyle(.white)
-        .padding(24)
+        .foregroundStyle(CosmosColor.primaryText)
+        .padding(CosmosSpacing.xxLarge)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.black)
+        .background(CosmosColor.background)
     }
+}
+
+private enum TodayLayout {
+    static let textSpacing = CosmosSpacing.medium
+    static let parallaxMultiplier: CGFloat = 0.28
+    static let videoAccentOpacity: CGFloat = 0.8
+    static let loadingAccentOpacity: CGFloat = 0.45
 }
 
 #Preview("Image") {
